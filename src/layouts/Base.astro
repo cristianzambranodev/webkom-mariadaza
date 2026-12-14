@@ -12,9 +12,8 @@ const { title, description, jsonld, image = '/fotos/maria-retrato.webp' } = Astr
 const ogImage = new URL(image, site.url).href;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ld = jsonld ?? { '@context': 'https://schema.org', '@type': 'Psychologist', name: 'María Fernanda Daza', url: site.url, description, availableService: ['Terapia online', 'Terapia presencial'], knowsAbout: ['Ansiedad', 'Autoestima', 'Relaciones'], areaServed: 'CO', image: new URL('/fotos/maria-retrato.webp', site.url).href, sameAs: [site.instagram, site.linktree] };
-const isHome = Astro.url.pathname === '/';
-const p = isHome ? '' : '/';
-const links = [{ href: `${p}#sobre-mi`, label: 'Sobre mí' }, { href: `${p}#acompano`, label: 'En qué te acompaño' }, { href: `${p}#preguntas`, label: 'Preguntas' }, { href: `${p}#contacto`, label: 'Contacto' }];
+const path = Astro.url.pathname;
+const links = [{ href: '/sobre-mi/', label: 'Sobre mí' }, { href: '/terapia/', label: 'En qué te acompaño' }, { href: '/primera-sesion/', label: 'Primera sesión' }, { href: '/contacto/', label: 'Contacto' }];
 ---
 <!doctype html>
 <html lang="es-CO">
@@ -38,7 +37,7 @@ const links = [{ href: `${p}#sobre-mi`, label: 'Sobre mí' }, { href: `${p}#acom
   <header class="hdr">
     <div class="wrap bar">
       <a href="/" class="brand"><Butterfly size={34} class="bf" /><span><strong>María Fernanda Daza</strong><small>Psicóloga</small></span></a>
-      <nav aria-label="Principal"><ul id="menu" class="menu">{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul></nav>
+      <nav aria-label="Principal"><ul id="menu" class="menu">{links.map((l) => <li><a href={l.href} aria-current={path.startsWith(l.href) ? 'page' : undefined}>{l.label}</a></li>)}</ul></nav>
       <a class="btn btn-plum cta" href={waHref('Hola María Fernanda, quiero agendar mi primera sesión')} target="_blank" rel="noopener">Agenda tu sesión</a>
       <button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú"><Icon name="menu" /></button>
     </div>
@@ -51,9 +50,9 @@ const links = [{ href: `${p}#sobre-mi`, label: 'Sobre mí' }, { href: `${p}#acom
       </div>
       <div class="cols">
         <div class="b"><Butterfly size={40} /><p><strong>María Fernanda Daza</strong><br />Psicóloga · Terapia online y presencial</p></div>
-        <div class="l"><a href={site.instagram} target="_blank" rel="noopener"><Icon name="instagram" /> @psmariadazar</a><a href={site.linktree} target="_blank" rel="noopener"><Icon name="link" /> Linktree</a><a href="/privacidad/">Privacidad y tratamiento de datos</a></div>
+        <div class="l"><a href="/sobre-mi/">Sobre mí</a><a href="/terapia/">Terapia</a><a href="/primera-sesion/">Primera sesión</a><a href="/contacto/">Contacto</a><a href={site.instagram} target="_blank" rel="noopener"><Icon name="instagram" /> @psmariadazar</a><a href={site.linktree} target="_blank" rel="noopener"><Icon name="link" /> Linktree</a><a href="/privacidad/">Privacidad y tratamiento de datos</a></div>
       </div>
-      <p class="legal">© {new Date().getFullYear()} María Fernanda Daza · Sitio por <a href="https://webkomagency.com" target="_blank" rel="noopener">Webkom</a></p>
+      <p class="legal">© {new Date().getFullYear()} María Fernanda Daza · Hecho por <a href="https://www.webkom.online/" target="_blank" rel="noopener">Webkom Agency</a></p>
     </div>
   </footer>
   <script>
@@ -75,7 +74,7 @@ const links = [{ href: `${p}#sobre-mi`, label: 'Sobre mí' }, { href: `${p}#acom
   .brand small { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
   .menu { display: flex; gap: .2rem; list-style: none; margin: 0; padding: 0; }
   .menu a { text-decoration: none; font-weight: 700; font-size: .95rem; color: var(--muted); padding: .5rem .8rem; border-radius: 999px; }
-  .menu a:hover { color: var(--plum); background: var(--rose-soft); }
+  .menu a:hover, .menu a[aria-current='page'] { color: var(--plum); background: var(--rose-soft); }
   .cta { padding: .7rem 1.2rem; font-size: .92rem; }
   .toggle { display: none; width: 44px; height: 44px; padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--plum); cursor: pointer; }
   @media (max-width: 960px) {

@@ -1,0 +1,23 @@
+---
+interface Props { eyebrow: string; titulo: string; texto?: string; migas?: { href: string; t: string }[]; }
+const { eyebrow, titulo, texto, migas = [] } = Astro.props;
+---
+<section class="ph-head">
+  <div class="wrap">
+    {migas.length > 0 && <nav class="migas" aria-label="Ruta"><a href="/">Inicio</a>{migas.map((m) => <><span>/</span><a href={m.href}>{m.t}</a></>)}</nav>}
+    <p class="eyebrow">{eyebrow}</p>
+    <h1 set:html={titulo} />
+    {texto && <p class="lead">{texto}</p>}
+  </div>
+  <svg class="blob" viewBox="0 0 600 600" aria-hidden="true"><path d="M421 87c62 41 112 112 107 186s-63 150-131 191-147 46-212 13S70 368 69 293s49-163 113-206 177-41 239 0Z" /></svg>
+</section>
+<style>
+  .ph-head { position: relative; overflow: hidden; background: var(--cream); padding: clamp(2.6rem, 7vw, 4.6rem) 0 clamp(2.6rem, 6vw, 4rem); }
+  .ph-head .wrap { position: relative; z-index: 1; }
+  .migas { display: flex; gap: .5rem; font-size: .85rem; color: var(--muted); margin-bottom: 1.4rem; font-weight: 700; }
+  .migas a { text-decoration: none; } .migas a:hover { color: var(--plum); }
+  .migas span { opacity: .5; }
+  h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 1.04; margin: .8rem 0 1rem; max-width: 16ch; }
+  h1 :global(em) { font-style: italic; color: var(--plum); }
+  .blob { position: absolute; right: -120px; top: -90px; width: min(560px, 70vw); fill: var(--rose-soft); opacity: .8; }
+</style>

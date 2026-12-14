@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Agenda from '../components/Agenda.astro';
+import Icon from '../components/Icon.astro';
+const momentos = [
+  { i: 'coffee', t: 'Nos conocemos', d: 'Me cuentas qué te trae, a tu ritmo. No tienes que tener todo claro ni contarlo todo de una vez.' },
+  { i: 'circle-help', t: 'Resolvemos dudas', d: 'Cómo funciona la terapia, la confidencialidad y lo que quieras preguntarme.' },
+  { i: 'compass', t: 'Definimos el camino', d: 'Acordamos juntas qué trabajar y cómo seguir.' },
+];
+const faqs = [
+  { q: '¿Cómo sé si necesito terapia?', a: 'Si algo te pesa hace tiempo, te cuesta disfrutar tu día o sientes que necesitas hablarlo con alguien, vale la pena escribirme. Lo conversamos sin compromiso.' },
+  { q: '¿Es confidencial?', a: 'Sí. Lo que compartes en terapia es confidencial, según el código ético de la psicología en Colombia.' },
+  { q: '¿Atiendes online?', a: 'Sí. Ofrezco terapia online y presencial. Para la online solo necesitas un lugar tranquilo y conexión a internet.' },
+  { q: '¿Qué tengo que preparar para la primera sesión?', a: 'Nada en especial. Puedes llegar con lo que sientes, aunque no sepas por dónde empezar. Para eso estoy.' },
+  { q: '¿Tengo que contar detalles por WhatsApp para agendar?', a: 'No. Para agendar me basta con tu nombre y la modalidad que prefieres. Lo demás lo hablamos en la sesión.' },
+];
+const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<Base title="Tu primera sesión de terapia | María Fernanda Daza, psicóloga" description="Cómo es la primera sesión de terapia con María Fernanda Daza y respuestas a las dudas más comunes: confidencialidad, terapia online y cómo agendar.">
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <PageHead eyebrow="Primera sesión" titulo="Dar el primer paso <em>no tiene que dar miedo</em>" texto="Es normal sentir nervios antes de empezar. Así es nuestra primera sesión, para que llegues tranquila." migas={[{ href: '/primera-sesion/', t: 'Primera sesión' }]} />
+  <section class="section">
+    <div class="wrap">
+      <ol class="mom">{momentos.map((m, i) => <li><span class="ic"><Icon name={m.i} /></span><span class="n">0{i + 1}</span><h2>{m.t}</h2><p>{m.d}</p></li>)}</ol>
+    </div>
+  </section>
+  <section class="section faq-s">
+    <div class="wrap faq-wrap">
+      <div><p class="eyebrow">Preguntas frecuentes</p><h2 class="title">Antes de <em>escribirme</em></h2><p class="lead" style="margin-top:1rem">Si tu pregunta no está aquí, escríbeme. Te respondo con gusto.</p></div>
+      <div class="faq">{faqs.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    </div>
+  </section>
+  <Agenda />
+</Base>
+<style>
+  .mom { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .mom li { position: relative; background: var(--cream); border-radius: var(--r); padding: 2rem 1.8rem; }
+  .ic { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--plum); color: #fff; }
+  .ic :global(.icon) { width: 24px; height: 24px; }
+  .n { position: absolute; right: 1.6rem; top: 1.4rem; font-family: var(--serif); font-style: italic; font-size: 2.6rem; color: var(--rose); line-height: 1; }
+  .mom h2 { font-size: 1.7rem; margin: 1.2rem 0 .4rem; }
+  .mom p { color: var(--muted); font-size: 1rem; }
+  @media (max-width: 800px) { .mom { grid-template-columns: 1fr; } }
+  .faq-s { background: var(--rose-soft); }
+  .faq-wrap { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; }
+  @media (max-width: 860px) { .faq-wrap { grid-template-columns: 1fr; } }
+  .faq { background: var(--ivory); border-radius: var(--r); padding: .4rem 1.8rem; }
+  details + details { border-top: 1px solid var(--line); }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; padding: 1.3rem 0; font-family: var(--serif); font-size: 1.3rem; color: var(--plum-d); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; font-family: var(--sans); font-weight: 800; color: var(--rose); font-size: 1.4rem; line-height: 1; transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { padding-bottom: 1.3rem; color: var(--muted); }
+</style>

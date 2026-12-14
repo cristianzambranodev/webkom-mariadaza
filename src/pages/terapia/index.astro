@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Agenda from '../../components/Agenda.astro';
+import Icon from '../../components/Icon.astro';
+import { temas } from '../../data/temas';
+import { site } from '../../site.config';
+---
+<Base title="Terapia para ansiedad, autoestima y relaciones | María Fernanda Daza" description="En qué te acompaño: ansiedad, autoestima y relaciones. Terapia online y presencial para mujeres y mamás, con calidez y sin juicios.">
+  <PageHead eyebrow="En qué te acompaño" titulo="Un espacio para <em>cuidarte</em>" texto="Estos son los temas en los que más acompaño. Si lo tuyo no está aquí, escríbeme igual: lo conversamos." migas={[{ href: '/terapia/', t: 'Terapia' }]} />
+  <section class="section">
+    <div class="wrap list">
+      {temas.map((t, i) => (
+        <a class="row" href={`/terapia/${t.slug}/`}>
+          <span class="num">0{i + 1}</span>
+          <span class="ic"><Icon name={t.icon} /></span>
+          <div><h2>{t.t}</h2><p>{t.corto}</p></div>
+          <span class="go"><Icon name="arrow-right" /></span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="modo">
+    <div class="wrap modo-in">
+      <div class="m"><Icon name="laptop" /><h3>Terapia online</h3><p>Desde tu casa o donde estés. Solo necesitas un lugar tranquilo y conexión a internet.</p></div>
+      <div class="m"><Icon name="armchair" /><h3>Terapia presencial</h3><p>{site.ciudadPresencial ? `En mi consulta en ${site.ciudadPresencial}.` : 'Si prefieres vernos en persona, escríbeme y te cuento dónde atiendo.'}</p></div>
+    </div>
+  </section>
+  <Agenda />
+</Base>
+<style>
+  .list { display: grid; border-top: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: 3.2rem 64px 1fr 52px; gap: 1.4rem; align-items: center; text-decoration: none; padding: 2rem 0; border-bottom: 1px solid var(--line); transition: background .25s, padding .25s; }
+  .row:hover { background: var(--cream); padding-inline: 1.2rem; }
+  .num { font-family: var(--serif); font-style: italic; font-size: 1.6rem; color: var(--rose); }
+  .ic { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--rose-soft); color: var(--plum); }
+  .ic :global(.icon) { width: 26px; height: 26px; }
+  h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
+  .row p { color: var(--muted); margin-top: .2rem; max-width: 52ch; }
+  .go { width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; color: var(--plum); transition: all .25s; }
+  .row:hover .go { background: var(--plum); color: #fff; border-color: var(--plum); }
+  @media (max-width: 700px) { .row { grid-template-columns: 52px 1fr 40px; gap: 1rem; } .num { display: none; } .ic { width: 52px; height: 52px; } .go { width: 40px; height: 40px; } }
+  .modo { padding: 0 0 clamp(4rem, 8vw, 6rem); }
+  .modo-in { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .m { background: var(--cream); border-radius: var(--r); padding: 2rem; display: grid; gap: .5rem; }
+  .m > :global(.icon) { width: 30px; height: 30px; color: var(--plum); margin-bottom: .4rem; }
+  .m h3 { font-size: 1.7rem; }
+  .m p { color: var(--muted); }
+  @media (max-width: 700px) { .modo-in { grid-template-columns: 1fr; } }
+</style>

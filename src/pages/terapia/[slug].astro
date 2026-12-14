@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Agenda from '../../components/Agenda.astro';
+import Icon from '../../components/Icon.astro';
+import Butterfly from '../../components/Butterfly.astro';
+import { temas } from '../../data/temas';
+export function getStaticPaths() { return temas.map((t) => ({ params: { slug: t.slug } })); }
+const t = temas.find((x) => x.slug === Astro.params.slug)!;
+const otros = temas.filter((x) => x.slug !== t.slug);
+---
+<Base title={`Terapia para ${t.t.toLowerCase()} | María Fernanda Daza, psicóloga`} description={`${t.intro} Terapia online y presencial con María Fernanda Daza, psicóloga.`}>
+  <PageHead eyebrow={`Terapia · ${t.t}`} titulo={t.t} texto={t.intro} migas={[{ href: '/terapia/', t: 'Terapia' }, { href: `/terapia/${t.slug}/`, t: t.t }]} />
+
+  <section class="section">
+    <div class="wrap two">
+      <div>
+        <h2 class="title">¿Te <em>suena</em>?</h2>
+        <p class="lead" style="margin-top:1rem">Si te identificas con alguna de estas frases, la terapia puede ayudarte a entender qué te pasa y qué hacer con eso.</p>
+      </div>
+      <ul class="suena">{t.teSuena.map((s) => <li><Icon name="check" /><span>{s}</span></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="trab">
+    <div class="wrap">
+      <p class="eyebrow">En consulta</p>
+      <h2 class="title">Cómo lo trabajamos</h2>
+      <ol>{t.trabajamos.map((w, i) => <li><span class="n">0{i + 1}</span><h3>{w.t}</h3><p>{w.d}</p></li>)}</ol>
+      <p class="aviso">Cada proceso es distinto: avanzamos a tu ritmo y ajustamos el plan contigo.</p>
+    </div>
+  </section>
+
+  <section class="frase">
+    <div class="wrap"><Butterfly size={34} /><p>{t.frase}</p></div>
+  </section>
+
+  <section class="section otros">
+    <div class="wrap">
+      <h2 class="title">También te <em>acompaño</em> con</h2>
+      <div class="o-grid">{otros.map((o) => <a href={`/terapia/${o.slug}/`}><span class="ic"><Icon name={o.icon} /></span><span><b>{o.t}</b><small>{o.corto}</small></span><Icon name="arrow-right" /></a>)}</div>
+    </div>
+  </section>
+
+  <Agenda titulo={`¿Hablamos de ${t.t.toLowerCase()}?`} msg={`Hola María Fernanda, quiero agendar una sesión sobre ${t.t.toLowerCase()}`} />
+</Base>
+<style>
+  .two { display: grid; grid-template-columns: .9fr 1.1fr; gap: 2rem 4rem; align-items: start; }
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
+  .suena { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+  .suena li { display: flex; gap: 1rem; align-items: flex-start; background: var(--cream); border-radius: 18px; padding: 1.1rem 1.3rem; font-family: var(--serif); font-size: 1.2rem; line-height: 1.4; color: var(--plum-d); }
+  .suena :global(.icon) { width: 22px; height: 22px; color: var(--rose); flex: none; margin-top: .2rem; }
+  .trab { background: var(--rose-soft); padding: clamp(4rem, 8vw, 6rem) 0; }
+  .trab .title { margin-top: .6rem; }
+  .trab ol { list-style: none; margin: 2.4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .trab li { background: var(--ivory); border-radius: var(--r); padding: 1.8rem; }
+  .n { font-family: var(--serif); font-style: italic; font-size: 2.2rem; color: var(--rose); line-height: 1; }
+  .trab h3 { font-size: 1.5rem; margin: .8rem 0 .4rem; }
+  .trab li p { color: var(--muted); font-size: 1rem; }
+  .aviso { margin-top: 1.6rem; color: var(--muted); font-size: .95rem; }
+  @media (max-width: 800px) { .trab ol { grid-template-columns: 1fr; } }
+  .frase { padding: clamp(3.5rem, 7vw, 5rem) 0; text-align: center; }
+  .frase .wrap { display: grid; justify-items: center; gap: 1rem; }
+  .frase :global(svg) { color: var(--rose); }
+  .frase p { font-family: var(--serif); font-style: italic; font-size: clamp(1.8rem, 4.5vw, 3rem); line-height: 1.2; color: var(--plum-d); max-width: 22ch; }
+  .otros { background: var(--cream); }
+  .o-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  .o-grid a { display: grid; grid-template-columns: 56px 1fr 24px; gap: 1rem; align-items: center; text-decoration: none; background: var(--ivory); border-radius: var(--r); padding: 1.3rem 1.4rem; transition: transform .25s; }
+  .o-grid a:hover { transform: translateY(-3px); }
+  .o-grid .ic { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--rose-soft); color: var(--plum); }
+  .o-grid .ic :global(.icon) { width: 24px; height: 24px; }
+  .o-grid b { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.5rem; color: var(--plum-d); }
+  .o-grid small { color: var(--muted); font-size: .92rem; line-height: 1.4; display: block; }
+  .o-grid > a > :global(.icon) { color: var(--plum); }
+  @media (max-width: 700px) { .o-grid { grid-template-columns: 1fr; } }
+</style>

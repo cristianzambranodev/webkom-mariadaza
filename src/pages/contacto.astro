@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../site.config';
+import { waHref, contactChannel } from '../lib/contact';
+import { temas } from '../data/temas';
+---
+<Base title="Contacto y agenda | María Fernanda Daza, psicóloga" description="Agenda tu primera sesión de terapia con María Fernanda Daza, online o presencial. Déjame tus datos o escríbeme directamente.">
+  <PageHead eyebrow="Contacto" titulo="Da el <em>primer paso</em>" texto="Déjame tus datos y te escribo para coordinar tu primera sesión. No necesitas contarme detalles por aquí." migas={[{ href: '/contacto/', t: 'Contacto' }]} />
+  <section class="section">
+    <div class="wrap contact-in">
+      <div class="side">
+        <a class="canal" href={waHref('Hola María Fernanda, quiero agendar mi primera sesión')} target="_blank" rel="noopener">
+          <span class="ic"><Icon name={site.whatsapp ? 'whatsapp' : 'instagram'} /></span>
+          <span><b>Escríbeme por {contactChannel}</b><small>Te respondo para coordinar día y hora.</small></span>
+          <Icon name="arrow-up-right" />
+        </a>
+        {site.whatsapp && <a class="canal" href={site.instagram} target="_blank" rel="noopener">
+          <span class="ic"><Icon name="instagram" /></span>
+          <span><b>@psmariadazar</b><small>Contenido sobre bienestar y salud mental.</small></span>
+          <Icon name="arrow-up-right" />
+        </a>}
+        <div class="modos">
+          <p><Icon name="laptop" /> <span><b>Online:</b> desde donde estés.</span></p>
+          <p><Icon name="armchair" /> <span><b>Presencial:</b> {site.ciudadPresencial ? `en ${site.ciudadPresencial}.` : 'te cuento dónde atiendo al escribirme.'}</span></p>
+        </div>
+        <p class="note"><Icon name="lock" /> <span>Tus datos solo se usan para responderte. Lee la <a href="/privacidad/">política de privacidad</a>.</span></p>
+      </div>
+      <form class="form" data-wa-form data-intro="Hola María Fernanda, quiero agendar mi primera sesión." data-wa={site.whatsapp} data-fallback={site.contactFallback.href} data-fallback-label={site.contactFallback.label}>
+        <h2>Solicita tu primera sesión</h2>
+        <label>Nombre<input data-label="Nombre" name="nombre" required autocomplete="given-name" /></label>
+        <label>Modalidad
+          <select data-label="Modalidad" name="modalidad" required><option value="">Elige una opción</option><option>Online</option><option>Presencial</option></select>
+        </label>
+        <label>Tema general
+          <select data-label="Tema" name="tema"><option value="">Prefiero contarlo en la sesión</option>{temas.map((t) => <option>{t.t}</option>)}<option>Otro</option></select>
+        </label>
+        <label>Franja que prefieres
+          <select data-label="Franja" name="franja"><option value="">Cualquiera</option><option>Mañana</option><option>Tarde</option><option>Noche</option></select>
+        </label>
+        <label class="check"><input type="checkbox" required /> <span>Autorizo el tratamiento de mis datos según la <a href="/privacidad/">política de privacidad</a>.</span></label>
+        <button class="btn btn-plum" type="submit">Solicitar mi primera sesión</button>
+        <p class="status" data-status role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</Base>
+<script>
+  import { initContactForms } from '../scripts/contact-form';
+  initContactForms();
+</script>
+<style>
+  .contact-in { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: start; }
+  @media (max-width: 860px) { .contact-in { grid-template-columns: 1fr; } .form { order: -1; } }
+  .side { display: grid; gap: 1rem; }
+  .canal { display: grid; grid-template-columns: 52px 1fr 22px; gap: 1rem; align-items: center; text-decoration: none; background: var(--cream); border-radius: var(--r); padding: 1.1rem 1.3rem; transition: transform .25s; }
+  .canal:hover { transform: translateY(-3px); }
+  .canal .ic { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--plum); color: #fff; }
+  .canal .ic :global(.icon) { width: 22px; height: 22px; }
+  .canal b { display: block; color: var(--plum-d); font-size: 1.05rem; }
+  .canal small { color: var(--muted); font-size: .9rem; }
+  .canal > :global(.icon) { color: var(--plum); }
+  .modos { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1.1rem 0; display: grid; gap: .7rem; margin-top: .4rem; }
+  .modos p, .note { display: flex; gap: .7rem; align-items: flex-start; }
+  .modos :global(.icon), .note :global(.icon) { width: 20px; height: 20px; color: var(--rose); flex: none; margin-top: .15rem; }
+  .modos b { color: var(--plum-d); }
+  .note { color: var(--muted); font-size: .9rem; }
+  .form { display: grid; gap: 1.1rem; background: var(--ivory); border: 1px solid var(--line); border-radius: var(--r); padding: clamp(1.4rem, 3vw, 2.2rem); box-shadow: 0 30px 60px -40px rgba(90,48,69,.6); }
+  .form h2 { font-size: 1.9rem; }
+  label { display: grid; gap: .4rem; font-weight: 800; font-size: .95rem; color: var(--plum-d); }
+  input:not([type=checkbox]), select { font: 400 1rem var(--sans); color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: .85rem 1rem; }
+  input:focus, select:focus { outline: none; border-color: var(--plum); }
+  .check { grid-template-columns: auto 1fr; align-items: start; font-weight: 400; font-size: .9rem; color: var(--muted); }
+  .check input { width: 20px; height: 20px; margin-top: .2rem; accent-color: var(--plum); }
+  .status { color: var(--plum); font-size: .9rem; min-height: 1em; }
+</style>

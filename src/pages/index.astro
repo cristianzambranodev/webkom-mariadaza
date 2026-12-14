@@ -2,239 +2,143 @@
 import Base from '../layouts/Base.astro';
 import Butterfly from '../components/Butterfly.astro';
 import Icon from '../components/Icon.astro';
+import Agenda from '../components/Agenda.astro';
+import { temas } from '../data/temas';
+import { waHref } from '../lib/contact';
 import { site } from '../site.config';
-import { waHref, contactChannel } from '../lib/contact';
-
-// Temas: los 3 primeros vienen de su bio; los demás deben confirmarse con ella.
-const temas = [
-  { t: 'Ansiedad', d: 'Entender qué te pasa y encontrar formas de recuperar la calma en tu día a día.', ok: true, i: 'wind' },
-  { t: 'Autoestima', d: 'Volver a mirarte con cariño y reconocer tu valor sin compararte.', ok: true, i: 'heart' },
-  { t: 'Relaciones', d: 'Poner límites, comunicarte mejor y construir vínculos más sanos.', ok: true, i: 'users' },
-  { t: 'Maternidad y carga emocional', d: 'Un espacio para ti, para la mamá que también necesita ser cuidada.', ok: false, i: 'baby' },
-  { t: 'Terapia de pareja y familiar', d: 'Mejorar la comunicación en la relación y en casa.', ok: false, i: 'house' },
-  { t: 'Psicoterapia infantil', d: 'Acompañamiento para niñas y niños, de la mano de su familia.', ok: false, i: 'puzzle' },
+const pasos = [
+  { n: '01', t: 'Me escribes', d: 'Por WhatsApp, Instagram o el formulario. Solo tu nombre y la modalidad que prefieres.' },
+  { n: '02', t: 'Primera sesión', d: 'Nos conocemos, me cuentas qué te trae y resolvemos tus dudas sobre la terapia.' },
+  { n: '03', t: 'Un plan para ti', d: 'Definimos juntas qué trabajar y salimos de cada sesión con algo concreto.' },
 ];
-const faqs = [
-  { q: '¿Cómo es la primera sesión?', a: 'Es un espacio para conocernos: me cuentas qué te trae a terapia, resolvemos tus dudas y definimos juntas cómo seguir.', ok: true },
-  { q: '¿Es confidencial?', a: 'Sí. Lo que compartes en terapia es confidencial, según el código ético de la psicología en Colombia.', ok: true },
-  { q: '¿Atiendes online?', a: 'Sí. Ofrezco terapia online y presencial.', ok: true, extra: 'Plataforma y horario' },
-  { q: '¿Cuánto dura una sesión?', ok: false },
-  { q: '¿Cuánto cuesta?', ok: false },
-  { q: '¿Qué pasa si necesito cancelar?', ok: false },
-  { q: '¿Cómo sé si necesito terapia?', a: 'Si algo te pesa hace tiempo, te cuesta disfrutar tu día o sientes que necesitas hablarlo con alguien, vale la pena escribirme. Lo conversamos sin compromiso.', ok: true },
-];
-const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.filter((f) => f.ok).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
-<Base title="María Fernanda Daza | Psicóloga para mujeres y mamás · Terapia online" description="Psicóloga con terapia online y presencial. Te acompaño con ansiedad, autoestima y relaciones, con calidez y sin juicios. Te hablo claro, sin rodeos. Agenda tu primera sesión." image="/fotos/maria-retrato.webp">
-  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
-
+<Base title="María Fernanda Daza | Psicóloga · Terapia online y presencial" description="Psicóloga. Acompaño a mujeres y mamás con ansiedad, autoestima y relaciones, con calidez y sin juicios. Terapia online y presencial. Agenda tu primera sesión." image="/fotos/maria-consultorio.webp">
   <section class="hero">
     <div class="wrap hero-in">
       <div class="hero-copy">
-        <p class="eyebrow">Psicóloga · Terapia online y presencial</p>
-        <h1>Te hablo claro,<br /><span>sin rodeos.</span></h1>
+        <p class="eyebrow"><Butterfly size={18} /> Psicóloga · Online y presencial</p>
+        <h1>Te hablo claro,<br /><em>sin rodeos.</em></h1>
         <p class="lead">Acompaño a mujeres y mamás a cuidar su mundo emocional, con calidez y sin juicios.</p>
         <div class="actions">
           <a class="btn btn-plum" href={waHref('Hola María Fernanda, quiero agendar mi primera sesión')} target="_blank" rel="noopener"><Icon name={site.whatsapp ? 'whatsapp' : 'calendar-heart'} /> Agenda tu primera sesión</a>
-          <a class="txt" href="#sobre-mi">Conoce cómo trabajo <Icon name="arrow-down" /></a>
+          <a class="txt" href="/primera-sesion/">¿Cómo es la primera sesión? <Icon name="arrow-right" /></a>
         </div>
+        <ul class="chips" aria-label="Temas que atiendo">
+          {temas.map((t) => <li><a href={`/terapia/${t.slug}/`}><Icon name={t.icon} /> {t.t}</a></li>)}
+        </ul>
       </div>
-      <figure class="portrait">
-        <img src="/fotos/maria-retrato.webp" alt="María Fernanda Daza, psicóloga, sonriendo" width="431" height="305" fetchpriority="high" />
-        <figcaption><Butterfly size={20} /> María Fernanda Daza</figcaption>
-      </figure>
-    </div>
-    <ul class="wrap topics" aria-label="Temas que atiendo">
-      <li><Icon name="wind" /> Ansiedad</li><li><Icon name="heart" /> Autoestima</li><li><Icon name="users" /> Relaciones</li>
-    </ul>
-  </section>
-
-  <section class="section" id="sobre-mi">
-    <div class="wrap about">
-      <figure class="ph-photo">
-        <img src="/fotos/maria-consultorio.webp" alt="María Fernanda en su espacio de trabajo, con gafas y la mano en la mejilla" width="431" height="575" loading="lazy" />
-      </figure>
-      <div class="about-txt">
-        <p class="eyebrow">Sobre mí</p>
-        <h2 class="title">Hola, soy María Fernanda</h2>
-        <blockquote>Llevo años acompañando a personas en sus momentos más difíciles, desde niños hasta adultos en situación de calle, y eso me enseñó que <mark>todos merecemos ser escuchados.</mark></blockquote>
-        <p>Hoy acompaño a mujeres y mamás a cuidar su mundo emocional. Mi forma de trabajar es directa: te hablo claro, para que salgas de cada sesión con algo concreto.</p>
-        <dl class="creds">
-          <div><dt><Icon name="brain" /> Enfoque</dt><dd>Cognitivo-conductual {site.preview && <span class="ph">Confirmar</span>}</dd></div>
-          <div><dt><Icon name="graduation-cap" /> Formación</dt><dd>{site.preview && <span class="ph">Pendiente</span>}</dd></div>
-          <div><dt><Icon name="badge-check" /> Tarjeta profesional</dt><dd>{site.preview && <span class="ph">Pendiente</span>}</dd></div>
-        </dl>
+      <div class="art">
+        <div class="arch"><img src="/fotos/maria-consultorio.webp" alt="María Fernanda Daza, psicóloga, en su espacio de trabajo" width="431" height="575" fetchpriority="high" /></div>
+        <div class="note"><Butterfly size={22} /><p>«Todos merecemos ser escuchados.»</p></div>
+        <svg class="blob" viewBox="0 0 600 600" aria-hidden="true"><path d="M421 87c62 41 112 112 107 186s-63 150-131 191-147 46-212 13S70 368 69 293s49-163 113-206 177-41 239 0Z" /></svg>
       </div>
     </div>
   </section>
 
-  <section class="section soft" id="acompano">
+  <section class="section temas-s">
     <div class="wrap">
       <div class="head">
-        <p class="eyebrow">¿En qué te acompaño?</p>
-        <h2 class="title">Lo que trabajamos juntas</h2>
+        <div><p class="eyebrow">En qué te acompaño</p><h2 class="title">Lo que trabajamos <em>juntas</em></h2></div>
+        <a class="txt" href="/terapia/">Ver todo <Icon name="arrow-right" /></a>
       </div>
-      <ul class="temas">
-        {temas.map((t) => (
-          <li class:list={[{ main: t.ok }]}>
-            <span class="ic"><Icon name={t.i} /></span>
-            <div>
-              <h3>{t.t} {!t.ok && site.preview && <span class="ph">Por confirmar</span>}</h3>
-              <p>{t.d}</p>
-            </div>
-            <a href={waHref(`Hola María Fernanda, quiero agendar una sesión sobre ${t.t.toLowerCase()}`)} target="_blank" rel="noopener" aria-label={`Agendar una sesión sobre ${t.t}`}><Icon name="arrow-up-right" /></a>
-          </li>
+      <div class="cards">
+        {temas.map((t, i) => (
+          <a class={`card c${i}`} href={`/terapia/${t.slug}/`}>
+            <span class="ic"><Icon name={t.icon} /></span>
+            <h3>{t.t}</h3>
+            <p>{t.corto}</p>
+            <span class="more">Saber más <Icon name="arrow-right" /></span>
+          </a>
         ))}
-      </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sobre">
+    <div class="wrap sobre-in">
+      <figure><img src="/fotos/maria-retrato.webp" alt="María Fernanda Daza sonriendo" width="431" height="305" loading="lazy" /></figure>
+      <div>
+        <p class="eyebrow">Hola, soy María Fernanda</p>
+        <blockquote>Llevo años acompañando a personas en sus momentos más difíciles, desde niños hasta adultos en situación de calle, y eso me enseñó que <mark>todos merecemos ser escuchados.</mark></blockquote>
+        <a class="txt" href="/sobre-mi/">Conoce mi historia <Icon name="arrow-right" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pasos-s">
+    <div class="wrap">
+      <div class="head center-h"><p class="eyebrow">Cómo empezamos</p><h2 class="title">Tres pasos, <em>sin presión</em></h2></div>
+      <ol class="pasos">
+        {pasos.map((p) => <li><span class="n">{p.n}</span><h3>{p.t}</h3><p>{p.d}</p></li>)}
+      </ol>
       <div class="modal">
-        <div class="mod">
-          <Icon name="laptop" />
-          <div><h3>Online</h3><p>Desde donde estés, con la misma cercanía de una sesión en persona.</p>{site.preview && <p class="sm"><span class="ph">Pendiente</span> Plataforma: Meet, Zoom o WhatsApp.</p>}</div>
-        </div>
-        <div class="mod">
-          <Icon name="map-pin" />
-          <div><h3>Presencial</h3><p>{site.ciudadPresencial ? `En ${site.ciudadPresencial}.` : 'Consulta en persona.'}</p>{site.preview && !site.ciudadPresencial && <p class="sm"><span class="ph">Pendiente</span> Ciudad de la consulta.</p>}</div>
-        </div>
+        <div class="mod"><Icon name="laptop" /><div><h3>Online</h3><p>Desde donde estés, con la misma cercanía de una sesión en persona.</p></div></div>
+        <div class="mod"><Icon name="armchair" /><div><h3>Presencial</h3><p>{site.ciudadPresencial ? `En ${site.ciudadPresencial}.` : 'Si prefieres vernos en persona, escríbeme y te cuento dónde atiendo.'}</p></div></div>
       </div>
     </div>
   </section>
 
-  <section class="formacion">
-    <div class="wrap form-in">
-      <img src="/fotos/maria-madrid.webp" alt="María Fernanda en el parque de El Retiro, Madrid" width="425" height="575" loading="lazy" />
-      <div>
-        <p class="eyebrow light">Formación</p>
-        <p class="fq">Sigo estudiando para acompañarte mejor, también fuera de Colombia.</p>
-        {site.preview && <p class="sm"><span class="ph">Pendiente</span> Universidades, títulos y años, con lo que ella confirme.</p>}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="preguntas">
-    <div class="wrap faq-wrap">
-      <div>
-        <p class="eyebrow">Preguntas frecuentes</p>
-        <h2 class="title">Antes de <em>escribirme</em></h2>
-        <p class="lead" style="margin-top:1rem">Es normal tener dudas. Aquí respondo las más comunes.</p>
-      </div>
-      <div class="faq">
-        {faqs.map((f, i) => (
-          <details open={i === 0}>
-            <summary>{f.q}</summary>
-            <div class="ans">{f.ok ? <p>{f.a}{f.extra && site.preview && <> <span class="ph">Pendiente: {f.extra}</span></>}</p> : <p><span class="ph">Pendiente</span> Lo completamos con María Fernanda.</p>}</div>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section contact" id="contacto">
-    <div class="wrap contact-in">
-      <div>
-        <p class="eyebrow">Agenda</p>
-        <h2 class="title">Da el <em>primer paso</em></h2>
-        <p class="lead" style="margin:1rem 0 1.6rem">Déjame tus datos y te escribo para coordinar tu primera sesión. No necesitas contarme detalles por aquí.</p>
-        <a class="btn btn-soft" href={waHref('Hola María Fernanda, quiero agendar mi primera sesión')} target="_blank" rel="noopener"><Icon name={site.whatsapp ? 'whatsapp' : 'instagram'} /> Escríbeme por {contactChannel}</a>
-      </div>
-      <form class="form" data-wa-form data-intro="Hola María Fernanda, quiero agendar mi primera sesión." data-wa={site.whatsapp} data-fallback={site.contactFallback.href} data-fallback-label={site.contactFallback.label}>
-        <label>Nombre<input data-label="Nombre" name="nombre" required autocomplete="given-name" /></label>
-        <label>Modalidad
-          <select data-label="Modalidad" name="modalidad" required><option value="">Elige una opción</option><option>Online</option><option>Presencial</option></select>
-        </label>
-        <label>Tema general
-          <select data-label="Tema" name="tema"><option value="">Prefiero contarlo en la sesión</option>{temas.filter((t) => t.ok).map((t) => <option>{t.t}</option>)}<option>Otro</option></select>
-        </label>
-        <label>Franja que prefieres
-          <select data-label="Franja" name="franja"><option value="">Cualquiera</option><option>Mañana</option><option>Tarde</option><option>Noche</option></select>
-        </label>
-        <label class="check"><input type="checkbox" required /> <span>Autorizo el tratamiento de mis datos según la <a href="/privacidad/">política de privacidad</a>.</span></label>
-        <button class="btn btn-plum" type="submit">Solicitar mi primera sesión</button>
-        <p class="status" data-status role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
+  <Agenda />
 </Base>
-<script>
-  import { initContactForms } from '../scripts/contact-form';
-  initContactForms();
-</script>
 <style>
-  .hero { background: var(--cream); padding-bottom: 0; }
-  .hero-in { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: end; padding-top: clamp(2.5rem, 6vw, 4.5rem); }
-  h1 { font-size: clamp(2.9rem, 7.5vw, 5.4rem); line-height: 1; margin: 1rem 0 1.4rem; letter-spacing: -.01em; }
-  h1 span { color: var(--plum); font-style: italic; }
-  .hero-copy { padding-bottom: clamp(2rem, 5vw, 4rem); }
+  .hero { background: var(--cream); overflow: hidden; }
+  .hero-in { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(3rem, 7vw, 5rem); }
+  .eyebrow :global(svg) { color: var(--rose); }
+  h1 { font-size: clamp(3rem, 7.6vw, 5.6rem); line-height: .98; margin: 1rem 0 1.4rem; letter-spacing: -.015em; }
+  h1 em { color: var(--plum); font-style: italic; font-weight: 400; }
   .actions { display: flex; gap: 1.4rem; flex-wrap: wrap; align-items: center; margin-top: 2rem; }
   .txt { display: inline-flex; gap: .4rem; align-items: center; font-weight: 800; color: var(--plum); text-decoration: none; border-bottom: 2px solid var(--rose); padding-bottom: 2px; }
-  .txt :global(.icon) { width: 17px; height: 17px; }
-  .portrait { margin: 0; position: relative; justify-self: center; width: min(100%, 400px); }
-  .portrait img { width: 100%; aspect-ratio: 4/4.6; height: auto; object-fit: cover; object-position: 50% 15%; border-radius: 220px 220px 0 0; background: var(--rose-soft); }
-  .portrait figcaption { position: absolute; left: 50%; bottom: 1.2rem; transform: translateX(-50%); background: var(--ivory); color: var(--plum-d); font-weight: 700; font-size: .9rem; padding: .45rem 1rem .45rem .8rem; border-radius: 999px; display: flex; gap: .5rem; align-items: center; white-space: nowrap; }
-  .topics { list-style: none; margin: 0 auto; padding: 1.1rem 0; display: flex; gap: .6rem 2.2rem; flex-wrap: wrap; justify-content: center; border-top: 1px solid var(--line); }
-  .hero { box-shadow: inset 0 -1px 0 var(--line); }
-  .topics li { display: flex; gap: .5rem; align-items: center; font-family: var(--serif); font-size: 1.15rem; color: var(--plum-d); }
-  .topics :global(.icon) { width: 20px; height: 20px; color: var(--rose); }
+  .txt :global(.icon) { width: 17px; height: 17px; transition: transform .2s; }
+  .txt:hover :global(.icon) { transform: translateX(3px); }
+  .chips { list-style: none; margin: 2.2rem 0 0; padding: 0; display: flex; gap: .5rem; flex-wrap: wrap; }
+  .chips a { display: inline-flex; gap: .45rem; align-items: center; text-decoration: none; background: var(--ivory); border: 1px solid var(--line); border-radius: 999px; padding: .5rem 1rem; font-weight: 700; font-size: .95rem; color: var(--plum-d); transition: border-color .2s; }
+  .chips a:hover { border-color: var(--plum); }
+  .chips :global(.icon) { width: 18px; height: 18px; color: var(--rose); }
+  .art { position: relative; justify-self: center; width: min(100%, 380px); }
+  .arch { position: relative; z-index: 1; border-radius: 999px 999px 28px 28px; overflow: hidden; background: var(--rose-soft); box-shadow: 0 40px 70px -40px rgba(90,48,69,.55); }
+  .arch img { width: 100%; height: auto; aspect-ratio: 431/575; object-fit: cover; }
+  .blob { position: absolute; z-index: 0; width: 150%; left: -25%; top: -8%; fill: var(--rose-soft); }
+  .note { position: absolute; z-index: 2; left: -2.2rem; bottom: 2.2rem; display: flex; gap: .6rem; align-items: center; background: var(--ivory); border-radius: 18px; padding: .8rem 1.1rem; box-shadow: 0 20px 40px -20px rgba(90,48,69,.45); max-width: 240px; }
+  .note :global(svg) { color: var(--plum); flex: none; }
+  .note p { font-family: var(--serif); font-style: italic; font-size: 1.02rem; line-height: 1.3; color: var(--plum-d); }
   @media (max-width: 860px) {
-    .hero-in { grid-template-columns: 1fr; gap: 1rem; }
-    .hero-copy { padding-bottom: 1rem; }
-    .portrait { width: min(100%, 340px); }
-    .topics { gap: .4rem 1.3rem; } .topics li { font-size: 1rem; }
+    .hero-in { grid-template-columns: 1fr; }
+    .art { order: -1; width: min(78%, 320px); }
+    .note { left: -1.2rem; bottom: 1.2rem; max-width: 200px; padding: .65rem .9rem; } .note p { font-size: .92rem; }
   }
-  .about { display: grid; grid-template-columns: .9fr 1.2fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
-  .ph-photo { margin: 0; }
-  .ph-photo img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--r); }
-  @media (max-width: 860px) { .about { grid-template-columns: 1fr; } .ph-photo { max-width: 420px; } }
-  .about-txt { display: grid; gap: 1.2rem; color: var(--muted); }
-  blockquote { margin: .4rem 0 0; font-family: var(--serif); font-size: clamp(1.35rem, 3vw, 1.75rem); line-height: 1.4; color: var(--plum-d); }
-  mark { background: linear-gradient(transparent 58%, var(--rose-soft) 58%); color: inherit; }
-  .creds { margin: .5rem 0 0; border-top: 1px solid var(--line); }
-  .creds div { display: flex; justify-content: space-between; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
-  dt { font-weight: 800; color: var(--plum); display: flex; gap: .5rem; align-items: center; }
-  dt :global(.icon) { width: 19px; height: 19px; }
-  dd { margin: 0; }
-  .soft { background: var(--rose-soft); }
-  .head { margin-bottom: 2.2rem; }
-  .head .title { margin-top: .5rem; }
-  .temas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 3rem; }
-  .temas li { display: grid; grid-template-columns: auto 1fr auto; gap: 1.1rem; align-items: start; padding: 1.4rem 0; border-top: 1px solid rgba(122,69,95,.22); }
-  .ic { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--ivory); color: var(--plum); }
-  .ic :global(.icon) { width: 22px; height: 22px; }
-  .main .ic { background: var(--plum); color: #fff; }
-  .temas h3 { font-size: 1.45rem; margin-bottom: .3rem; }
-  .temas p { color: var(--muted); font-size: 1rem; }
-  .temas a { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: var(--plum); border: 1.5px solid rgba(122,69,95,.3); }
-  .temas a:hover { background: var(--plum); color: #fff; }
-  .temas a :global(.icon) { width: 18px; height: 18px; }
-  @media (max-width: 760px) { .temas { grid-template-columns: 1fr; } .temas h3 { font-size: 1.3rem; } }
-  .modal { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  .head { display: flex; justify-content: space-between; align-items: end; gap: 1rem 2rem; flex-wrap: wrap; margin-bottom: 2.4rem; }
+  .head .title { margin-top: .6rem; }
+  .center-h { justify-content: center; text-align: center; display: grid; justify-items: center; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .card { display: grid; align-content: start; gap: .7rem; text-decoration: none; background: var(--cream); border-radius: var(--r); padding: clamp(1.6rem, 3vw, 2.2rem); transition: transform .3s, box-shadow .3s; min-height: 290px; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 30px 50px -35px rgba(90,48,69,.6); }
+  .c1 { background: var(--rose-soft); } .c2 { background: #efe0f0; }
+  .ic { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: var(--ivory); color: var(--plum); margin-bottom: .6rem; }
+  .ic :global(.icon) { width: 24px; height: 24px; }
+  .card h3 { font-size: 1.9rem; }
+  .card p { color: var(--muted); font-size: 1rem; }
+  .more { margin-top: auto; padding-top: 1rem; display: inline-flex; gap: .4rem; align-items: center; font-weight: 800; color: var(--plum); font-size: .95rem; }
+  .more :global(.icon) { width: 17px; height: 17px; }
+  @media (max-width: 860px) { .cards { grid-template-columns: 1fr; } .card { min-height: 0; } }
+  .sobre { background: var(--plum-d); color: #f8e8ee; padding: clamp(4rem, 8vw, 6rem) 0; }
+  .sobre-in { display: grid; grid-template-columns: 300px 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .sobre figure { margin: 0; border-radius: 50%; overflow: hidden; aspect-ratio: 1; border: 6px solid rgba(217,149,167,.35); }
+  .sobre img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+  .sobre .eyebrow { color: var(--rose); }
+  blockquote { margin: 1rem 0 1.6rem; font-family: var(--serif); font-size: clamp(1.5rem, 3.4vw, 2.3rem); line-height: 1.3; color: #fff; }
+  mark { background: none; color: var(--rose); font-style: italic; }
+  .sobre .txt { color: #fff; }
+  @media (max-width: 760px) { .sobre-in { grid-template-columns: 1fr; } .sobre figure { width: 200px; } }
+  .pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; counter-reset: p; }
+  .pasos li { position: relative; padding: 1.8rem 1.6rem; border-top: 2px solid var(--rose); }
+  .n { font-family: var(--serif); font-style: italic; font-size: 2.6rem; color: var(--rose); line-height: 1; }
+  .pasos h3 { font-size: 1.6rem; margin: .8rem 0 .4rem; }
+  .pasos p { color: var(--muted); font-size: 1rem; }
+  @media (max-width: 760px) { .pasos { grid-template-columns: 1fr; gap: 0; } .pasos li { padding: 1.4rem 0; } }
+  .modal { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.6rem; }
   @media (max-width: 580px) { .modal { grid-template-columns: 1fr; } }
-  .mod { background: var(--ivory); border-radius: var(--r); padding: 1.5rem; display: flex; gap: 1rem; align-items: start; }
-  .mod > :global(.icon) { width: 26px; height: 26px; color: var(--plum); flex: none; margin-top: .2rem; }
+  .mod { background: var(--cream); border-radius: var(--r); padding: 1.6rem; display: flex; gap: 1rem; align-items: start; }
+  .mod > :global(.icon) { width: 28px; height: 28px; color: var(--plum); flex: none; margin-top: .2rem; }
   .mod h3 { font-size: 1.5rem; margin-bottom: .3rem; }
   .mod p { color: var(--muted); font-size: 1rem; }
-  .sm { margin-top: .6rem; font-size: .9rem; }
-  .formacion { background: var(--plum-d); color: #f8e8ee; }
-  .form-in { display: grid; grid-template-columns: 300px 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; padding: clamp(3rem, 7vw, 5rem) 0; }
-  .form-in img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--r); }
-  .light { color: var(--rose); }
-  .fq { font-family: var(--serif); font-size: clamp(1.6rem, 3.6vw, 2.4rem); line-height: 1.25; color: #fff; margin-top: .8rem; max-width: 22ch; }
-  @media (max-width: 700px) { .form-in { grid-template-columns: 1fr; } .form-in img { max-width: 260px; } }
-  .faq-wrap { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; }
-  @media (max-width: 860px) { .faq-wrap { grid-template-columns: 1fr; } }
-  details { border-bottom: 1px solid var(--line); }
-  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; font-family: var(--serif); font-size: 1.3rem; color: var(--plum-d); }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: '+'; font-family: var(--sans); font-weight: 800; color: var(--rose); transition: transform .2s; }
-  details[open] summary::after { transform: rotate(45deg); }
-  .ans { padding-bottom: 1.3rem; color: var(--muted); }
-  .contact { background: linear-gradient(160deg, var(--rose-soft), var(--cream)); }
-  .contact-in { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: start; }
-  @media (max-width: 860px) { .contact-in { grid-template-columns: 1fr; } }
-  .form { display: grid; gap: 1.1rem; background: var(--ivory); border-radius: var(--r); padding: clamp(1.4rem, 3vw, 2.2rem); box-shadow: 0 30px 60px -40px rgba(90,48,69,.6); }
-  label { display: grid; gap: .4rem; font-weight: 800; font-size: .95rem; color: var(--plum-d); }
-  input:not([type=checkbox]), select { font: 400 1rem var(--sans); color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: .85rem 1rem; }
-  input:focus, select:focus { outline: none; border-color: var(--plum); }
-  .check { grid-template-columns: auto 1fr; align-items: start; font-weight: 400; font-size: .9rem; color: var(--muted); }
-  .check input { width: 20px; height: 20px; margin-top: .2rem; accent-color: var(--plum); }
-  .status { color: var(--plum); font-size: .9rem; min-height: 1em; }
 </style>
