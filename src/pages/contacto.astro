@@ -25,7 +25,7 @@ import { temas } from '../data/temas';
           <p><Icon name="laptop" /> <span><b>Online:</b> desde donde estés.</span></p>
           <p><Icon name="armchair" /> <span><b>Presencial:</b> {site.ciudadPresencial ? `en ${site.ciudadPresencial}.` : 'te cuento dónde atiendo al escribirme.'}</span></p>
         </div>
-        <p class="note"><Icon name="lock" /> <span>Tus datos solo se usan para responderte. Lee la <a href="/privacidad/">política de privacidad</a>.</span></p>
+        <p class="note"><Icon name="lock" /> <span>Tus datos solo se usan para responderte. Lee la <a href="/tratamiento-de-datos/">política de tratamiento de datos</a>.</span></p>
       </div>
       <form class="form" data-wa-form data-intro="Hola María Fernanda, quiero agendar mi primera sesión." data-wa={site.whatsapp} data-fallback={site.contactFallback.href} data-fallback-label={site.contactFallback.label}>
         <h2>Solicita tu primera sesión</h2>
@@ -39,7 +39,7 @@ import { temas } from '../data/temas';
         <label>Franja que prefieres
           <select data-label="Franja" name="franja"><option value="">Cualquiera</option><option>Mañana</option><option>Tarde</option><option>Noche</option></select>
         </label>
-        <label class="check"><input type="checkbox" required /> <span>Autorizo el tratamiento de mis datos según la <a href="/privacidad/">política de privacidad</a>.</span></label>
+        <label class="check"><input type="checkbox" required /> <span>Autorizo el tratamiento de mis datos según la <a href="/tratamiento-de-datos/">política de tratamiento de datos</a>.</span></label>
         <button class="btn btn-plum" type="submit">Solicitar mi primera sesión</button>
         <p class="status" data-status role="status" aria-live="polite"></p>
       </form>

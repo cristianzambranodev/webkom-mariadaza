@@ -9,7 +9,7 @@ export function getStaticPaths() { return temas.map((t) => ({ params: { slug: t.
 const t = temas.find((x) => x.slug === Astro.params.slug)!;
 const otros = temas.filter((x) => x.slug !== t.slug);
 ---
-<Base title={`Terapia para ${t.t.toLowerCase()} | María Fernanda Daza, psicóloga`} description={`${t.intro} Terapia online y presencial con María Fernanda Daza, psicóloga.`}>
+<Base title={`Terapia para ${t.t.toLowerCase()} | María Fernanda Daza, psicóloga`} description={`Terapia para ${t.t.toLowerCase()}: ${t.corto.charAt(0).toLowerCase() + t.corto.slice(1)} Online y presencial con María Fernanda Daza, psicóloga.`}>
   <PageHead eyebrow={`Terapia · ${t.t}`} titulo={t.t} texto={t.intro} migas={[{ href: '/terapia/', t: 'Terapia' }, { href: `/terapia/${t.slug}/`, t: t.t }]} />
 
   <section class="section">
@@ -54,7 +54,7 @@ const otros = temas.filter((x) => x.slug !== t.slug);
   .trab .title { margin-top: .6rem; }
   .trab ol { list-style: none; margin: 2.4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
   .trab li { background: var(--ivory); border-radius: var(--r); padding: 1.8rem; }
-  .n { font-family: var(--serif); font-style: italic; font-size: 2.2rem; color: var(--rose); line-height: 1; }
+  .n { font-family: var(--serif); font-style: italic; font-size: 2.2rem; color: var(--rose-d); line-height: 1; }
   .trab h3 { font-size: 1.5rem; margin: .8rem 0 .4rem; }
   .trab li p { color: var(--muted); font-size: 1rem; }
   .aviso { margin-top: 1.6rem; color: var(--muted); font-size: .95rem; }

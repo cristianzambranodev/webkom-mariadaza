@@ -1,5 +1,5 @@
 :root {
-  --rose: #d995a7; --rose-soft: #f2d6dd; --cream: #f6e4d8; --caramel: #d19f7b; --caramel-d: #a86f47;
+  --rose: #d995a7; --rose-d: #a8566f; --rose-soft: #f2d6dd; --cream: #f6e4d8; --caramel: #d19f7b; --caramel-d: #a86f47;
   --plum: #7a455f; --plum-d: #5a3045; --ivory: #fffaf6; --ink: #3a2530; --muted: #6e5662; --line: rgba(122,69,95,.15);
   --serif: 'Fraunces Variable', Georgia, serif;
   --sans: 'Nunito Variable', system-ui, sans-serif;
