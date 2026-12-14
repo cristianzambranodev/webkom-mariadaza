@@ -1,0 +1,17 @@
+{
+ "/fotos/maria-consultorio.webp": {
+  "w": 431,
+  "sm": "/fotos/maria-consultorio-sm.webp",
+  "smw": 320
+ },
+ "/fotos/maria-madrid.webp": {
+  "w": 425,
+  "sm": "/fotos/maria-madrid-sm.webp",
+  "smw": 320
+ },
+ "/fotos/maria-retrato.webp": {
+  "w": 431,
+  "sm": "/fotos/maria-retrato-sm.webp",
+  "smw": 320
+ }
+}
