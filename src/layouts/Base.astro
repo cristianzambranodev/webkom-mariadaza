@@ -1,0 +1,97 @@
+---
+import '@fontsource-variable/fraunces/wght.css';
+import '@fontsource-variable/fraunces/wght-italic.css';
+import '@fontsource-variable/nunito';
+import '../styles/global.css';
+import Butterfly from '../components/Butterfly.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../site.config';
+import { waHref, contactChannel } from '../lib/contact';
+interface Props { title: string; description: string; jsonld?: object; image?: string; }
+const { title, description, jsonld, image = '/fotos/maria-retrato.webp' } = Astro.props;
+const ogImage = new URL(image, site.url).href;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ld = jsonld ?? { '@context': 'https://schema.org', '@type': 'Psychologist', name: 'María Fernanda Daza', url: site.url, description, availableService: ['Terapia online', 'Terapia presencial'], knowsAbout: ['Ansiedad', 'Autoestima', 'Relaciones'], areaServed: 'CO', image: new URL('/fotos/maria-retrato.webp', site.url).href, sameAs: [site.instagram, site.linktree] };
+const isHome = Astro.url.pathname === '/';
+const p = isHome ? '' : '/';
+const links = [{ href: `${p}#sobre-mi`, label: 'Sobre mí' }, { href: `${p}#acompano`, label: 'En qué te acompaño' }, { href: `${p}#preguntas`, label: 'Preguntas' }, { href: `${p}#contacto`, label: 'Contacto' }];
+---
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {site.temporal && <meta name="robots" content="noindex, nofollow" />}
+  <meta name="theme-color" content="#fffaf6" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" /><meta property="og:locale" content="es_CO" /><meta property="og:site_name" content="María Fernanda Daza · Psicóloga" />
+  <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:image" content={ogImage} />
+  <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={ogImage} />
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  {site.preview && <div class="preview-bar" role="note">Vista previa de Webkom · Lo marcado <span class="ph">provisional</span> se completa con la información de María Fernanda.</div>}
+  <header class="hdr">
+    <div class="wrap bar">
+      <a href="/" class="brand"><Butterfly size={34} class="bf" /><span><strong>María Fernanda Daza</strong><small>Psicóloga</small></span></a>
+      <nav aria-label="Principal"><ul id="menu" class="menu">{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul></nav>
+      <a class="btn btn-plum cta" href={waHref('Hola María Fernanda, quiero agendar mi primera sesión')} target="_blank" rel="noopener">Agenda tu sesión</a>
+      <button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú"><Icon name="menu" /></button>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="ftr">
+    <div class="wrap">
+      <div class="crisis" role="note">
+        <strong>¿Estás en una emergencia?</strong> Este sitio no atiende crisis. Llama a la línea de emergencias <a href="tel:123">123</a> o a la <a href="tel:106">Línea 106</a> de salud mental.
+      </div>
+      <div class="cols">
+        <div class="b"><Butterfly size={40} /><p><strong>María Fernanda Daza</strong><br />Psicóloga · Terapia online y presencial</p></div>
+        <div class="l"><a href={site.instagram} target="_blank" rel="noopener"><Icon name="instagram" /> @psmariadazar</a><a href={site.linktree} target="_blank" rel="noopener"><Icon name="link" /> Linktree</a><a href="/privacidad/">Privacidad y tratamiento de datos</a></div>
+      </div>
+      <p class="legal">© {new Date().getFullYear()} María Fernanda Daza · Sitio por <a href="https://webkomagency.com" target="_blank" rel="noopener">Webkom</a></p>
+    </div>
+  </footer>
+  <script>
+    const btn = document.querySelector<HTMLButtonElement>('.hdr .toggle');
+    const menu = document.getElementById('menu');
+    const set = (open: boolean) => { btn?.setAttribute('aria-expanded', String(open)); btn?.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú'); menu?.classList.toggle('open', open); };
+    btn?.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
+  </script>
+</body>
+</html>
+<style>
+  .hdr { position: sticky; top: 0; z-index: 50; background: rgba(255,250,246,.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: 1.4rem; height: 76px; }
+  .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; margin-right: auto; }
+  .brand :global(.bf) { color: var(--plum); }
+  .brand span { display: grid; line-height: 1.15; }
+  .brand strong { font-family: var(--serif); font-weight: 500; font-size: 1.15rem; color: var(--plum-d); }
+  .brand small { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .menu { display: flex; gap: .2rem; list-style: none; margin: 0; padding: 0; }
+  .menu a { text-decoration: none; font-weight: 700; font-size: .95rem; color: var(--muted); padding: .5rem .8rem; border-radius: 999px; }
+  .menu a:hover { color: var(--plum); background: var(--rose-soft); }
+  .cta { padding: .7rem 1.2rem; font-size: .92rem; }
+  .toggle { display: none; width: 44px; height: 44px; padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--plum); cursor: pointer; }
+  @media (max-width: 960px) {
+    .toggle { display: block; } .cta { display: none; }
+    nav { position: absolute; inset: 76px 0 auto; }
+    .menu { display: none; flex-direction: column; background: var(--ivory); border-bottom: 1px solid var(--line); padding: .8rem 1.25rem 1.4rem; }
+    .menu.open { display: flex; }
+    .menu a { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; color: var(--plum-d); padding: .5rem 0; background: none; }
+  }
+  .ftr { background: var(--plum-d); color: #f8e8ee; padding: 3.5rem 0 2rem; }
+  .crisis { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); border-radius: 18px; padding: 1.2rem 1.4rem; margin-bottom: 2.5rem; }
+  .crisis a { color: #fff; font-weight: 800; }
+  .cols { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+  .b { display: flex; gap: 1rem; align-items: center; color: var(--rose-soft); }
+  .b p { color: #f8e8ee; }
+  .l { display: flex; gap: 1.4rem; flex-wrap: wrap; align-items: center; }
+  .l a { text-decoration: none; opacity: .85; display: inline-flex; gap: .45rem; align-items: center; } .l :global(.icon) { width: 18px; height: 18px; } .l a:hover { opacity: 1; text-decoration: underline; }
+  .legal { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.15); font-size: .85rem; opacity: .7; }
+</style>
